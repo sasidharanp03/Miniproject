@@ -1,0 +1,42 @@
+   Birds
+
+package intel;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class Miniproject {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		WebDriver driver;
+		WebElement birdsLink;
+		String url="https://petstore.octoperf.com/actions/Catalog.action";
+		String birdsLinkLocator="img[src=\"../images/birds_icon.gif\"]";
+		String productPage="categoryId=BIRDS";
+		String productxpath="//a[text()='AV-CB-01']";
+		String addtocartpage="productId=AV-CB-01";
+		String addtocartbutton="(//a[text()='Add to Cart'])[1]";
+		String checkoutpage="workingItemId=EST-18";
+		String checkoutbutton="//a[text()='Proceed to Checkout']";
+		driver=new EdgeDriver();
+		driver.get(url);
+		birdsLink=driver.findElement(By.cssSelector(birdsLinkLocator));
+		birdsLink.click();
+		if(driver.getCurrentUrl().contains(productPage)) {
+			driver.findElement(By.xpath(productxpath)).click();
+			System.out.println("Birds Product Page");
+			if(driver.getCurrentUrl().contains(addtocartpage)) {
+				driver.findElement(By.xpath(addtocartbutton)).click();
+				System.out.println("selected product page");
+				if(driver.getCurrentUrl().contains(checkoutpage)) {
+					driver.findElement(By.xpath(checkoutbutton)).click();
+					System.out.println("Product added to cart successfully");
+					System.out.println("Proceeded to checkout page");
+				}
+			
+			}
+		}
+	}
+}
